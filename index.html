@@ -1,216 +1,415 @@
 <!DOCTYPE html>
-<html lang="ar" id="html-root">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Motmain - Privacy Policy</title>
-    <style>
-        :root {
-            --bg-color: #0d0d0d;
-            --container-bg: #161616;
-            --text-color: #e0e0e0;
-            --seaweed: #11D77C;
-            --dark-sea-green: #007855;
-            --card-bg: rgba(17, 215, 124, 0.05);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DeTauro — Privacy Policy</title>
+<meta name="description" content="DeTauro Privacy Policy — how the DeTauro focus & app-blocking app for Android collects, uses, and protects your information.">
+<meta name="theme-color" content="#0A0C12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.8;
-            margin: 0;
-            padding: 20px;
-        }
+<meta property="og:type" content="website">
+<meta property="og:title" content="DeTauro — Privacy Policy">
+<meta property="og:description" content="How DeTauro collects, uses, and protects your information.">
+<meta property="og:site_name" content="DeTauro">
 
-        .container {
-            max-width: 850px;
-            margin: 20px auto;
-            background: var(--container-bg);
-            padding: 40px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            border: 1px solid rgba(17, 215, 124, 0.1);
-        }
+<link rel="icon" type="image/png" href="logo.png">
 
-        .header-section {
-            text-align: center;
-            margin-bottom: 40px;
-            border-bottom: 2px solid var(--dark-sea-green);
-            padding-bottom: 20px;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        .header-section h1 {
-            color: var(--seaweed);
-            font-size: 2.5rem;
-            margin: 0;
-        }
-
-        .lang-switch {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 20px;
-        }
-
-        button {
-            background-color: var(--dark-sea-green);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 120, 85, 0.3);
-        }
-
-        button:hover {
-            background-color: var(--seaweed);
-            transform: translateY(-2px);
-        }
-
-        h2 { color: var(--seaweed); margin-top: 35px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
-        h3 { color: var(--seaweed); font-size: 1.3rem; margin-top: 25px; }
-        
-        .permission-card {
-            background: var(--card-bg);
-            border-left: 4px solid var(--seaweed);
-            padding: 15px 20px;
-            margin: 15px 0;
-            border-radius: 8px;
-        }
-
-        .content-en { display: none; text-align: left; direction: ltr; }
-        .content-ar { display: block; text-align: right; direction: rtl; }
-
-        .update-date { font-style: italic; color: #888; font-size: 0.9rem; }
-        
-        ul { padding-right: 20px; }
-        li { margin-bottom: 10px; }
-
-        a { color: var(--seaweed); text-decoration: none; font-weight: bold; }
-    </style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-    <div class="lang-switch">
-        <button onclick="switchLang()" id="langBtn">English Edition</button>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="DeTauro home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">DeTauro</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#offline" data-i18n="nav.offline">Offline-first</a>
+      <a href="#collect" data-i18n="nav.collect">Data</a>
+      <a href="#permissions" data-i18n="nav.permissions">Permissions</a>
+      <a href="#ox" data-i18n="nav.ox">Ox Mode</a>
+      <a href="#rights" data-i18n="nav.rights">Your rights</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">
+        <span id="langLabel">العربية</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <i class="icon-sun" data-lucide="sun" data-w="18"></i>
+        <i class="icon-moon" data-lucide="moon" data-w="18"></i>
+      </button>
     </div>
+  </div>
+</header>
 
-    <div id="ar" class="content-ar">
-        <div class="header-section">
-            <h1>تطبيق مطمئن</h1>
-            <p class="update-date">آخر تحديث: 2 أبريل 2026</p>
-        </div>
+<main id="main">
 
-        <p>نحن في <strong>مطمئن</strong> نضع خصوصيتك على رأس أولوياتنا. هذا التطبيق مصمم لخدمتك دون الحاجة لجمع بياناتك الشخصية أو مشاركتها.</p>
-
-        <h2>🛡️ الأذونات والخصوصية</h2>
-        <p>يحتاج التطبيق للأذونات التالية ليعمل بكامل كفاءته، ونوضح لك سبب كل إذن:</p>
-
-        <div class="permission-card">
-            <h3>📍 الموقع الجغرافي (Location)</h3>
-            <p>نستخدم <strong>ACCESS_FINE_LOCATION</strong> لتحديد موقعك الدقيق لحساب مواقيت الصلاة الصحيحة. يتم استخدام الموقع لحظياً ولا يتم تخزينه نهائياً.</p>
-        </div>
-
-        <div class="permission-card">
-            <h3>🔔 الإشعارات والتنبيهات (Notifications & Alarms)</h3>
-            <p>نستخدم أذونات <strong>POST_NOTIFICATIONS</strong> و <strong>SCHEDULE_EXACT_ALARM</strong> لإرسال تنبيهات الأذان والتذكيرات في وقتها الدقيق تماماً.</p>
-        </div>
-
-        <div class="permission-card">
-            <h3>✨ الظهور فوق التطبيقات (Overlay)</h3>
-            <p>نستخدم إذن <strong>SYSTEM_ALERT_WINDOW</strong> لعرض "السبحة العائمة" أو الأذكار فوق التطبيقات الأخرى لتسهيل الاستخدام دون التأثير على خصوصيتك.</p>
-        </div>
-
-        <div class="permission-card">
-            <h3>🔋 العمل في الخلفية (Battery Optimization)</h3>
-            <p>نطلب <strong>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</strong> لضمان عدم توقف التنبيهات بسبب أنظمة توفير الطاقة في أندرويد.</p>
-        </div>
-
-        <div class="permission-card">
-            <h3>⚙️ التشغيل التلقائي (Boot Completed)</h3>
-            <p>نستخدم إذن <strong>RECEIVE_BOOT_COMPLETED</strong> لإعادة ضبط منبهات الأذان تلقائياً عند إعادة تشغيل الهاتف.</p>
-        </div>
-
-        <h2>🔒 أمان البيانات</h2>
-        <ul>
-            <li>لا يتم إنشاء أي حسابات مستخدمين أو طلب كلمات مرور.</li>
-            <li>التطبيق يعمل بـ <strong>FOREGROUND_SERVICE</strong> لضمان تشغيل صوت الأذان بوضوح في الخلفية.</li>
-            <li>نستخدم الإنترنت (INTERNET) فقط لتحديث البيانات الجغرافية وتحسين الأداء ولا نرسل أي بيانات شخصية.</li>
-        </ul>
-
-        <h2>📧 التواصل</h2>
-        <p>إذا كان لديك أي استفسار، يسعدنا تواصلك عبر: <a href="mailto:ahmedmme.26@gmail.com">ahmedmme.26@gmail.com</a></p>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-content reveal">
+    <span class="hero-logo" role="img" aria-label="DeTauro logo"></span>
+    <p class="eyebrow" data-i18n="hero.eyebrow">Legal &amp; Trust</p>
+    <h1 class="hero-title">DeTauro</h1>
+    <p class="hero-kicker" data-i18n="hero.kicker">Privacy Policy</p>
+    <p class="hero-sub" data-i18n="hero.subtitle">Your privacy matters. DeTauro works completely offline and processes everything locally on your device — nothing is uploaded, ever.</p>
+    <div class="hero-meta">
+      <span class="pill"><span class="pill-dot"></span><span data-i18n="hero.updatedLabel">Last updated</span>&nbsp;—&nbsp;<span id="lastUpdated">October 2, 2026</span></span>
+      <span class="pill" data-i18n="hero.offlineBadge">100% offline · no cloud</span>
+      <a class="pill pill-link" href="#permissions" data-i18n="hero.viewPermissions">View permissions</a>
     </div>
+  </div>
+</section>
 
-    <div id="en" class="content-en">
-        <div class="header-section">
-            <h1>Motmaan App</h1>
-            <p class="update-date">Last Updated: April 2, 2026</p>
-        </div>
+<div class="page-container">
 
-        <p>At <strong>Motmaan</strong>, your privacy is our top priority. Our app is built to serve you without collecting or sharing your personal data.</p>
+<!-- ============ INTRODUCTION ============ -->
+<section class="section reveal" id="introduction">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="intro.eyebrow">Introduction</span>
+    <h2 data-i18n="intro.title">A short, honest explanation</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="intro.p1">DeTauro is a focus and app-blocking application built to help you spend less time on distracting apps and more time on what matters. This policy explains, in plain language, what information DeTauro interacts with, why, and how it is protected.</p>
+    <p data-i18n="intro.p2">DeTauro is completely offline-first: there is no user account, no cloud database, and no remote server. Everything described in this Policy happens locally, on your device.</p>
+    <p data-i18n="intro.p3">By using DeTauro, you agree to the practices described in this Privacy Policy. If you do not agree with any part of it, please discontinue use of the application.</p>
+  </div>
+</section>
 
-        <h2>🛡️ Permissions & Privacy</h2>
-        <p>Motmaan requires the following permissions to function correctly, used as follows:</p>
+<!-- ============ OFFLINE BY DESIGN ============ -->
+<section class="section reveal" id="offline">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="offline.eyebrow">Offline-first</span>
+    <h2 data-i18n="offline.title">Built to work entirely offline</h2>
+    <p class="section-desc" data-i18n="offline.desc">DeTauro has no Firebase, no cloud database, no online user accounts, no remote analytics, and no server-side processing of any kind. Privacy isn't a setting — it's how the app is built.</p>
+  </div>
 
-        <div class="permission-card">
-            <h3>📍 Location Access</h3>
-            <p>We use <strong>ACCESS_FINE_LOCATION</strong> to calculate accurate prayer times based on your current city. Your location is processed locally and never stored.</p>
-        </div>
+  <h3 class="subhead" data-i18n="offline.deviceHeading">What stays on your device</h3>
+  <ul class="check-list">
+    <li data-i18n="offline.device1">Your settings remain on your device</li>
+    <li data-i18n="offline.device2">Focus sessions remain on your device</li>
+    <li data-i18n="offline.device3">Blocking configuration remains on your device</li>
+    <li data-i18n="offline.device4">Statistics remain on your device</li>
+    <li data-i18n="offline.device5">Accessibility processing happens locally</li>
+    <li data-i18n="offline.device6">Usage Access is processed locally</li>
+    <li data-i18n="offline.device7">No browsing history is uploaded</li>
+    <li data-i18n="offline.device8">No application usage information is uploaded</li>
+    <li data-i18n="offline.device9">No personal information is transmitted to external servers</li>
+  </ul>
 
-        <div class="permission-card">
-            <h3>🔔 Notifications & Alarms</h3>
-            <p>Permissions like <strong>POST_NOTIFICATIONS</strong> and <strong>SCHEDULE_EXACT_ALARM</strong> are used to send Adhan alerts and reminders exactly on time.</p>
-        </div>
+  <h3 class="subhead subhead-spaced" data-i18n="offline.principlesHeading">Our privacy principles</h3>
+  <ul class="check-list">
+    <li data-i18n="offline.principle1">Everything is processed locally</li>
+    <li data-i18n="offline.principle2">No user account is required</li>
+    <li data-i18n="offline.principle3">No registration is required</li>
+    <li data-i18n="offline.principle4">No cloud synchronization exists</li>
+    <li data-i18n="offline.principle5">No personal data is sold</li>
+    <li data-i18n="offline.principle6">No personal data is shared</li>
+    <li data-i18n="offline.principle7">No advertising identifiers are collected</li>
+    <li data-i18n="offline.principle8">No behavioral profiling is performed</li>
+  </ul>
+</section>
 
-        <div class="permission-card">
-            <h3>✨ Display Over Other Apps</h3>
-            <p>The <strong>SYSTEM_ALERT_WINDOW</strong> permission is used solely for the "Floating Rosary" feature, allowing it to appear while you use other apps.</p>
-        </div>
-
-        <div class="permission-card">
-            <h3>🔋 Background Performance</h3>
-            <p>We request <strong>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</strong> to ensure notifications are not delayed by system battery-saving modes.</p>
-        </div>
-
-        <div class="permission-card">
-            <h3>⚙️ System Boot</h3>
-            <p>The <strong>RECEIVE_BOOT_COMPLETED</strong> permission allows the app to reschedule your prayer alarms automatically after a phone restart.</p>
-        </div>
-
-        <h2>🔒 Data Security</h2>
-        <ul>
-            <li>No user accounts are required.</li>
-            <li>We use <strong>FOREGROUND_SERVICE</strong> to ensure high-quality audio playback for Adhan.</li>
-            <li>Internet access is used only to fetch technical data for prayer times and does not transmit personal info.</li>
-        </ul>
-
-        <h2>📧 Contact Us</h2>
-        <p>For any privacy concerns, contact us at: <a href="mailto:ahmedmme.26@gmail.com">ahmedmme.26@gmail.com</a></p>
+<!-- ============ INFORMATION WE COLLECT ============ -->
+<section class="section reveal" id="collect">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="collect.eyebrow">Data collection</span>
+    <h2 data-i18n="collect.title">Information we collect</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="collect.p1">DeTauro only collects the minimum information necessary for the app to function — nothing more. Everything DeTauro reads, such as which app is currently open, is processed locally on your device to apply the focus rules you configured. It is never uploaded and is not linked to your identity.</p>
+    <p data-i18n="collect.p2">Your personal information is never sold. DeTauro does not build advertising profiles and does not share your data with data brokers.</p>
+  </div>
+  <div class="mini-grid">
+    <div class="mini-card">
+      <i data-lucide="shield-check"></i>
+      <span data-i18n="collect.card1">Minimum data by design</span>
     </div>
-</div>
+    <div class="mini-card">
+      <i data-lucide="ban"></i>
+      <span data-i18n="collect.card2">Never sold to third parties</span>
+    </div>
+    <div class="mini-card">
+      <i data-lucide="smartphone"></i>
+      <span data-i18n="collect.card3">100% processed on your device</span>
+    </div>
+    <div class="mini-card">
+      <i data-lucide="key-round"></i>
+      <span data-i18n="collect.card4">No account or sign-in required</span>
+    </div>
+  </div>
+</section>
 
-<script>
-    function switchLang() {
-        var ar = document.getElementById('ar');
-        var en = document.getElementById('en');
-        var btn = document.getElementById('langBtn');
-        if (ar.style.display === "none") {
-            ar.style.display = "block";
-            en.style.display = "none";
-            document.documentElement.dir = "rtl";
-            btn.textContent = "English Edition";
-        } else {
-            ar.style.display = "none";
-            en.style.display = "block";
-            document.documentElement.dir = "ltr";
-            btn.textContent = "النسخة العربية";
-        }
-    }
-</script>
+<!-- ============ PERMISSIONS ============ -->
+<section class="section reveal" id="permissions">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="perm.eyebrow">Transparency</span>
+    <h2 data-i18n="perm.title">Permissions used, and why</h2>
+    <p class="section-desc" data-i18n="perm.desc">Every permission DeTauro requests exists to make a specific feature work. Here is exactly what each one does.</p>
+  </div>
 
+  <div class="perm-grid">
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="bell"></i></div>
+      <h3 data-i18n="perm.notif.title">Notifications</h3>
+      <p data-i18n="perm.notif.body">Used to send focus reminders, blocker alerts, and other important messages about your active sessions.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="eye"></i></div>
+      <h3 data-i18n="perm.usage.title">Usage Access</h3>
+      <p data-i18n="perm.usage.body">Used to detect which app is currently in use, so DeTauro can apply the focus and blocking rules you set up. This is processed entirely on your device and is never uploaded.</p>
+    </article>
+
+    <article class="perm-card perm-card-wide" id="accessibility">
+      <div class="perm-icon perm-icon-accent"><i data-lucide="accessibility"></i></div>
+      <h3 data-i18n="perm.access.title">Accessibility Service</h3>
+      <p data-i18n="perm.access.body">Used exclusively to help you reduce distractions, by detecting configured apps or websites and applying the blocking rules you chose. All of this happens locally, in real time, on your device.</p>
+      <ul class="not-list">
+        <li><span class="not-x" aria-hidden="true">✕</span><span data-i18n="perm.access.not1">Not used to collect personal conversations</span></li>
+        <li><span class="not-x" aria-hidden="true">✕</span><span data-i18n="perm.access.not2">Not used to read passwords</span></li>
+        <li><span class="not-x" aria-hidden="true">✕</span><span data-i18n="perm.access.not3">Not used to sell data</span></li>
+        <li><span class="not-x" aria-hidden="true">✕</span><span data-i18n="perm.access.not4">Not used for advertising</span></li>
+        <li><span class="not-x" aria-hidden="true">✕</span><span data-i18n="perm.access.not5">Never transmitted off your device</span></li>
+      </ul>
+      <p class="perm-note" data-i18n="perm.access.note">All data stays on your device. Nothing is uploaded, synced, or transmitted anywhere.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="activity"></i></div>
+      <h3 data-i18n="perm.fg.title">Foreground Service (Focus timer)</h3>
+      <p data-i18n="perm.fg.body">Keeps focus mode and protection features running reliably while you have them enabled.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="battery-charging"></i></div>
+      <h3 data-i18n="perm.batt.title">Battery optimization settings (optional)</h3>
+      <p data-i18n="perm.batt.body">Lets DeTauro keep protecting you through long focus sessions without being interrupted by aggressive battery-saving features.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="fingerprint"></i></div>
+      <h3 data-i18n="perm.bio.title">Biometric Authentication</h3>
+      <p data-i18n="perm.bio.body">Lets you securely lock important settings using fingerprint or face authentication.</p>
+      <p class="perm-note" data-i18n="perm.bio.note">Biometric data is processed by Android and is never stored by DeTauro.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="hard-drive"></i></div>
+      <h3 data-i18n="perm.storage.title">Storage (legacy Android)</h3>
+      <p data-i18n="perm.storage.body">Used only on older Android versions, when needed to import or export application data. Modern Android versions do not require this permission.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="power"></i></div>
+      <h3 data-i18n="perm.boot.title">Boot Completed</h3>
+      <p data-i18n="perm.boot.body">Lets DeTauro restore your protection automatically after the device restarts.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="vibrate"></i></div>
+      <h3 data-i18n="perm.vib.title">Vibration</h3>
+      <p data-i18n="perm.vib.body">Provides subtle haptic feedback for important interactions.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="layers"></i></div>
+      <h3 data-i18n="perm.overlay.title">Display over other apps</h3>
+      <p data-i18n="perm.overlay.body">Used only to open DeTauro's block screen on top of an app you chose to block. It does not read or record what is on screen.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="shield"></i></div>
+      <h3 data-i18n="perm.admin.title">Device Administrator (optional)</h3>
+      <p data-i18n="perm.admin.body">Used only by Ox Mode to help prevent DeTauro from being uninstalled while a lock you chose is active. It only uses the “lock screen” policy: it is not used to access your data, wipe the device or change your settings. You can deactivate it in Settings > Security > Device admin apps, unless an Ox Mode lock you started is blocking that screen.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="rocket"></i></div>
+      <h3 data-i18n="perm.autostart.title">Auto-start and background activity (optional)</h3>
+      <p data-i18n="perm.autostart.body">Some phones close apps in the background. DeTauro can open your phone's own auto-start or battery page so you can allow it to keep running. Nothing is read or collected through these settings.</p>
+    </article>
+
+    <article class="perm-card">
+      <div class="perm-icon"><i data-lucide="app-window"></i></div>
+      <h3 data-i18n="perm.apps.title">List of installed apps</h3>
+      <p data-i18n="perm.apps.body">DeTauro can see installed apps that have a launcher icon, so you can pick apps to block and see your screen time. This list stays on your device. DeTauro does not request the QUERY_ALL_PACKAGES permission.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ OX MODE ============ -->
+<section class="section reveal" id="ox">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="ox.eyebrow">Self-control</span>
+    <h2 data-i18n="ox.title">Ox Mode: locks you choose</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="ox.p1">Ox Mode is optional. You choose which blockers to lock and for how long. DeTauro shows a warning and asks you to confirm before a lock starts.</p>
+    <p data-i18n="ox.p2">All Ox Mode restrictions are off by default. If you turn them on in Ox Mode customization before you start a lock, then while that lock is active DeTauro uses the Accessibility Service to block the matching system screens: uninstalling DeTauro or turning off its Accessibility Service, removing it as a device administrator, changing battery optimization for DeTauro, and changing the device language. You cannot change these restrictions while a lock is active.</p>
+    <p data-i18n="ox.p3">Every lock ends automatically at the time you chose. Ox Mode has no permanent lock. Nothing in Ox Mode is sent off your device.</p>
+  </div>
+</section>
+
+<!-- ============ HOW WE USE INFORMATION ============ -->
+<section class="section reveal" id="use">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="use.eyebrow">Purpose</span>
+    <h2 data-i18n="use.title">How we use information</h2>
+  </div>
+  <ul class="check-list">
+    <li data-i18n="use.li1">Provide the features you request</li>
+    <li data-i18n="use.li2">Improve application stability</li>
+    <li data-i18n="use.li3">Maintain your focus sessions</li>
+    <li data-i18n="use.li4">Restore your preferences after restarts or updates</li>
+    <li data-i18n="use.li5">Enhance your overall experience</li>
+  </ul>
+  <p class="prose-note" data-i18n="use.note">All of this happens locally on your device — DeTauro does not use cloud infrastructure to deliver these features.</p>
+</section>
+
+<!-- ============ DATA SECURITY ============ -->
+<section class="section reveal" id="security">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="sec.eyebrow">Protection</span>
+    <h2 data-i18n="sec.title">Data security</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="sec.p1">DeTauro follows industry best practices to protect the information it handles. Preferences and focus data are kept in secure local storage on your device, protected by Android's own operating-system-level security.</p>
+    <p data-i18n="sec.p2">Because DeTauro has no server, no cloud database, and no remote infrastructure, your data is never exposed to network transmission, server breaches, or third-party cloud providers. DeTauro takes reasonable technical measures to protect your information against loss and unauthorized local access, such as biometric locks for sensitive settings.</p>
+  </div>
+</section>
+
+<!-- ============ TARGET AUDIENCE / CHILDREN'S PRIVACY ============ -->
+<section class="section reveal" id="children">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="kids.eyebrow">Who DeTauro is for</span>
+    <h2 data-i18n="kids.title">Designed for every age</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="kids.p1">DeTauro is designed for users of all ages. It includes optional parental supervision features, and can also be used independently by adults who simply want to stay focused.</p>
+    <p data-i18n="kids.p2">The application does not knowingly collect personal information from children. As explained throughout this Policy, DeTauro does not collect, transmit, or store personal information on any server, regardless of the user's age.</p>
+  </div>
+</section>
+
+<!-- ============ THIRD-PARTY SERVICES ============ -->
+<section class="section reveal" id="thirdparty">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="third.eyebrow">Third parties</span>
+    <h2 data-i18n="third.title">Third-party services</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="third.p1">DeTauro relies only on trusted platform components to operate correctly on Android, such as the Android Operating System itself, Google Play Services (where available on the device), and, if integrated in the future, Google Play Billing for optional purchases.</p>
+    <p data-i18n="third.p2">These are system-level components required for the OS or the Play Store to function — DeTauro does not send your personal data to them, and does not use any remote database, analytics, or authentication service.</p>
+  </div>
+</section>
+
+<!-- ============ DATA RETENTION ============ -->
+<section class="section reveal" id="retention">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="ret.eyebrow">Retention</span>
+    <h2 data-i18n="ret.title">Data retention</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="ret.p1">Because everything is stored locally, information is retained only for as long as it stays on your device — there is no server-side copy to retain. You may delete your application data at any time from your device settings, or by uninstalling the app.</p>
+  </div>
+</section>
+
+<!-- ============ YOUR RIGHTS ============ -->
+<section class="section reveal" id="rights">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="rights.eyebrow">Control</span>
+    <h2 data-i18n="rights.title">Your rights</h2>
+  </div>
+  <ul class="check-list">
+    <li data-i18n="rights.li1">Review the information associated with the app</li>
+    <li data-i18n="rights.li2">Delete application data at any time</li>
+    <li data-i18n="rights.li3">Uninstall the application</li>
+    <li data-i18n="rights.li4">Contact the developer with any questions</li>
+  </ul>
+  <p class="prose-note" data-i18n="rights.note">Because there is no account and no server, uninstalling DeTauro permanently removes all of your data — there is nothing left behind on any server.</p>
+</section>
+
+<!-- ============ CHANGES ============ -->
+<section class="section reveal" id="changes">
+  <div class="section-head">
+    <span class="section-eyebrow" data-i18n="changes.eyebrow">Updates</span>
+    <h2 data-i18n="changes.title">Changes to this policy</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="changes.p1">This Privacy Policy may be updated from time to time. We encourage you to review it periodically. Continued use of DeTauro after changes are posted constitutes acceptance of those changes.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section reveal contact-section" id="contact">
+  <div class="contact-card">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="contact.eyebrow">Get in touch</span>
+      <h2 data-i18n="contact.title">Questions about this policy?</h2>
+      <p class="section-desc" data-i18n="contact.desc">Reach out directly — DeTauro is built and maintained by a single developer who reads every message.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-row">
+        <span class="contact-label" data-i18n="contact.developer">Developer</span>
+        <span class="contact-value">Ahmed Esmail</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label" data-i18n="contact.company">Company</span>
+        <span class="contact-value">CodeNytra</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label" data-i18n="contact.email">Email</span>
+        <span class="contact-value contact-email-wrap">
+          <span id="emailText">ahmedmme.26@gmail.com</span>
+          <button class="copy-btn" id="copyEmailBtn" type="button" data-i18n-title="contact.copy" title="Copy email">
+            <i class="copy-icon" data-lucide="copy"></i>
+            <i class="check-icon" data-lucide="check"></i>
+            <span class="copy-label" data-i18n="contact.copy">Copy</span>
+          </button>
+        </span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label" data-i18n="contact.github">GitHub</span>
+        <a class="contact-value contact-link" href="https://github.com/ahmedmmesmail" target="_blank" rel="noopener noreferrer">github.com/ahmedmmesmail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-container -->
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-mark" aria-hidden="true"></span>
+      <span>DeTauro</span>
+    </div>
+    <p class="footer-copy">© 2026 CodeNytra. <span data-i18n="footer.rights">All rights reserved.</span></p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+  <i data-lucide="arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
 </body>
 </html>
