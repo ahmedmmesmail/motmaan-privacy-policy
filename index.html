@@ -84,7 +84,7 @@
   </div>
   <div class="prose">
     <p data-i18n="intro.p1">Motmaan is an Islamic companion app: prayer times and Adhan, reminders, the floating rosary and the Quran. This policy explains, in plain language, which permissions the app asks for, why, and how your information is protected.</p>
-    <p data-i18n="intro.p2">Motmaan has no user accounts. To get prayer times, your location is sent to a prayer-times service; we do not keep it on any server of ours.</p>
+    <p data-i18n="intro.p2">Motmaan has no user accounts. To get prayer times, your location or address is sent to the Aladhan prayer-times service; we store it on your device only and keep no copy on any server.</p>
     <p data-i18n="intro.p3">By using Motmaan you agree to the practices described in this policy. If you do not agree with any part of it, please stop using the app.</p>
   </div>
 </section>
@@ -99,7 +99,7 @@
 
   <h3 class="subhead" data-i18n="local.deviceHeading">What stays on your device</h3>
   <ul class="check-list">
-    <li data-i18n="local.device1">Your location is never saved on our side, because Motmaan has no servers</li>
+    <li data-i18n="local.device1">Your location or address, saved on your device only to calculate and schedule prayer times</li>
     <li data-i18n="local.device2">Your settings: theme, language, reading mode and Mushaf options</li>
     <li data-i18n="local.device3">The prayer alarms and reminders you schedule</li>
     <li data-i18n="local.device4">The Mushaf and Tajweed files you download</li>
@@ -109,11 +109,11 @@
 
   <h3 class="subhead subhead-spaced" data-i18n="local.netHeading">When the app uses the internet</h3>
   <ul class="check-list">
-    <li data-i18n="local.net1">To get prayer times: your location is sent to the prayer-times service</li>
+    <li data-i18n="local.net1">To get prayer times: your location or address is sent to the Aladhan service</li>
     <li data-i18n="local.net2">To download the Mushaf pages, only if you choose the page-by-page Mushaf</li>
     <li data-i18n="local.net3">To download the Tajweed data, only when you turn Tajweed on</li>
   </ul>
-  <p class="prose-note" data-i18n="local.netNote">Apart from your location, sent to get prayer times, no personal data is sent in any of these cases. Before each download we show its size and ask for your approval.</p>
+  <p class="prose-note" data-i18n="local.netNote">Apart from your location or address, sent to get prayer times, no personal data is sent in any of these cases. Before each download we show its size and ask for your approval.</p>
 </section>
 
 <!-- ============ INFORMATION WE COLLECT ============ -->
@@ -123,13 +123,13 @@
     <h2 data-i18n="collect.title">Information we collect</h2>
   </div>
   <div class="prose">
-    <p data-i18n="collect.p1">Motmaan does not create accounts and does not ask for your name, email or phone number. The only sensitive input is your location, which is used to get prayer times.</p>
-    <p data-i18n="collect.p2">Your location is sent to a prayer-times service to get the times (see Third-party services). We never sell your information.</p>
+    <p data-i18n="collect.p1">Motmaan does not create accounts and does not ask for your name, email or phone number. The only sensitive input is your location or address, which is used to get prayer times.</p>
+    <p data-i18n="collect.p2">Your location or address is sent to the Aladhan prayer-times service (see Third-party services) and saved on your device only. We never sell your information.</p>
   </div>
   <div class="mini-grid">
     <div class="mini-card">
       <i data-lucide="map-pin"></i>
-      <span data-i18n="collect.card1">Location used only to get prayer times</span>
+      <span data-i18n="collect.card1">Location kept on your device only</span>
     </div>
     <div class="mini-card">
       <i data-lucide="ban"></i>
@@ -159,7 +159,7 @@
     <article class="perm-card perm-card-wide">
       <div class="perm-icon perm-icon-accent"><i data-lucide="map-pin"></i></div>
       <h3 data-i18n="perm.loc.title">Location</h3>
-      <p data-i18n="perm.loc.body">ACCESS_FINE_LOCATION and ACCESS_COARSE_LOCATION determine your position (precise or approximate, as you allow) to get accurate prayer times. Your location (or the name of your address or city) is sent to the prayer-times service to calculate them; we do not keep it on any server.</p>
+      <p data-i18n="perm.loc.body">ACCESS_FINE_LOCATION and ACCESS_COARSE_LOCATION determine your position (precise or approximate, as you allow) to get accurate prayer times. Your location or address is sent to the Aladhan prayer-times API to calculate them, and is saved on your device only; we keep no copy on any server.</p>
     </article>
 
     <article class="perm-card">
@@ -300,9 +300,13 @@
     <h2 data-i18n="third.title">Third-party services</h2>
   </div>
   <div class="prose">
-    <p data-i18n="third.p1">Motmaan relies on a prayer-times service to calculate prayer times: your location is sent to it for that purpose, and its own privacy policy applies to what it does with the request. It also relies on platform components Android needs to work (the Android system and Google Play Services where available) and on GitHub to host the download files.</p>
-    <p data-i18n="third.p2">We do not sell your data. Apart from your location sent for prayer times, we send no personal data to these services. The Quran.ws projects are open-source components used inside the app; the app does not connect to Quran.ws servers.</p>
+    <p data-i18n="third.p1">Motmaan uses the Aladhan prayer-times API (by Islamic Network) to calculate prayer times: your location or address is sent to it for that purpose, and Aladhan's own terms apply to the request. The app also relies on platform components Android needs to work (the Android system and Google Play Services where available) and on GitHub to host the download files.</p>
+    <p data-i18n="third.p2">We do not sell your data. Apart from your location or address sent for prayer times, we send no personal data to these services. The Quran.ws projects are open-source components used inside the app; the app does not connect to Quran.ws servers.</p>
   </div>
+  <ul class="source-list">
+    <li><a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener noreferrer">Aladhan Prayer Times API</a><span data-i18n="third.src1">Prayer-times API: receives your location or address to calculate prayer times</span></li>
+    <li><a href="https://aladhan.com/credits-and-terms" target="_blank" rel="noopener noreferrer">aladhan.com/credits-and-terms</a><span data-i18n="third.src2">Aladhan credits, terms and conditions</span></li>
+  </ul>
 </section>
 
 <!-- ============ DATA RETENTION ============ -->
@@ -312,7 +316,7 @@
     <h2 data-i18n="ret.title">Data retention</h2>
   </div>
   <div class="prose">
-    <p data-i18n="ret.p1">Motmaan keeps no server-side copy of your information. What the app stores stays on your device, and you can delete it from your device settings or by uninstalling the app.</p>
+    <p data-i18n="ret.p1">Motmaan keeps no server-side copy of your information. What the app stores, including your location or address, stays on your device, and you can delete it from your device settings or by uninstalling the app.</p>
   </div>
 </section>
 
